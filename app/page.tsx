@@ -1,23 +1,16 @@
 "use client";
 
+import type { CSSProperties } from "react";
+
 export default function Home() {
   return (
     <main style={pageStyle}>
-
-      {/* Background blobs */}
       <div style={blob1}></div>
       <div style={blob2}></div>
 
-      {/* Card wrapper (NEW for spacing) */}
       <div style={wrapper}>
-
-        {/* Card */}
         <div style={cardStyle}>
-
-          {/* 🔥 Early access label */}
-          <div style={badge}>
-            Early access — London launch
-          </div>
+          <div style={badge}>Early access — London launch</div>
 
           <p style={brandStyle}>@JoinMola</p>
 
@@ -31,12 +24,13 @@ export default function Home() {
 
           {/* Features */}
           <div style={featureGrid}>
-
             <div style={featureItem}>
               <span style={icon}>📍</span>
               <div style={featureTextWrap}>
                 <span style={featureTitle}>Any dentist</span>
-                <span style={featureText}>No extra cost, no restrictions</span>
+                <span style={featureText}>
+                  No extra cost, no restrictions
+                </span>
               </div>
             </div>
 
@@ -44,7 +38,9 @@ export default function Home() {
               <span style={icon}>⚡</span>
               <div style={featureTextWrap}>
                 <span style={featureTitle}>Book in seconds</span>
-                <span style={featureText}>No calls, no waiting</span>
+                <span style={featureText}>
+                  No calls, no waiting
+                </span>
               </div>
             </div>
 
@@ -52,10 +48,11 @@ export default function Home() {
               <span style={icon}>💳</span>
               <div style={featureTextWrap}>
                 <span style={featureTitle}>Flexible payment</span>
-                <span style={featureText}>Pay now or spread the cost</span>
+                <span style={featureText}>
+                  Pay now or spread the cost
+                </span>
               </div>
             </div>
-
           </div>
 
           {/* Form */}
@@ -100,15 +97,12 @@ export default function Home() {
               value="https://joinmola.com/thanks"
             />
 
-            <button style={buttonStyle}>
-              Get early access
-            </button>
+            <button style={buttonStyle}>Get early access</button>
 
             <p style={disclaimerStyle}>
               No spam. Only early access updates.
             </p>
           </form>
-
         </div>
       </div>
     </main>
@@ -117,35 +111,36 @@ export default function Home() {
 
 /* ===== Interactions ===== */
 
-const focus = (e) => {
+const focus = (e: React.FocusEvent<HTMLInputElement>) => {
   e.target.style.border = "1px solid #4F3AA3";
   e.target.style.boxShadow = "0 0 0 3px rgba(79,58,163,0.15)";
 };
 
-const blur = (e) => {
+const blur = (e: React.FocusEvent<HTMLInputElement>) => {
   e.target.style.border = "1px solid #DADDF0";
   e.target.style.boxShadow = "none";
 };
 
 /* ===== Styles ===== */
 
-const pageStyle = {
+const pageStyle: CSSProperties = {
   minHeight: "100vh",
   display: "flex",
   alignItems: "center",
   justifyContent: "center",
   position: "relative",
   overflow: "hidden",
-  background: "linear-gradient(160deg, #EEF0FF 0%, #E6E8FB 50%, #F7F8FF 100%)",
-  padding: "20px" // 👈 adds space to screen edges
+  background:
+    "linear-gradient(160deg, #EEF0FF 0%, #E6E8FB 50%, #F7F8FF 100%)",
+  padding: "20px",
 };
 
-const wrapper = {
+const wrapper: CSSProperties = {
   width: "100%",
-  maxWidth: "480px"
+  maxWidth: "480px",
 };
 
-const blob1 = {
+const blob1: CSSProperties = {
   position: "absolute",
   width: "500px",
   height: "500px",
@@ -153,10 +148,10 @@ const blob1 = {
   borderRadius: "50%",
   top: "-150px",
   left: "-150px",
-  opacity: 0.35
+  opacity: 0.35,
 };
 
-const blob2 = {
+const blob2: CSSProperties = {
   position: "absolute",
   width: "450px",
   height: "450px",
@@ -164,10 +159,10 @@ const blob2 = {
   borderRadius: "50%",
   bottom: "-150px",
   right: "-150px",
-  opacity: 0.3
+  opacity: 0.3,
 };
 
-const cardStyle = {
+const cardStyle: CSSProperties = {
   position: "relative",
   background: "rgba(255,255,255,0.95)",
   backdropFilter: "blur(8px)",
@@ -176,98 +171,94 @@ const cardStyle = {
   boxShadow: "0 25px 80px rgba(31, 42, 122, 0.15)",
   width: "100%",
   textAlign: "center",
-  zIndex: 2
+  zIndex: 2,
 };
 
-const badge = {
+const badge: CSSProperties = {
   display: "inline-block",
   fontSize: "12px",
-  fontWeight: "600",
+  fontWeight: 600,
   color: "#4F3AA3",
   background: "rgba(79,58,163,0.1)",
   padding: "6px 10px",
   borderRadius: "999px",
-  marginBottom: "12px"
+  marginBottom: "12px",
 };
 
-const brandStyle = {
-  fontWeight: "500",
+const brandStyle: CSSProperties = {
+  fontWeight: 500,
   color: "#1F2A7A",
-  marginBottom: "10px"
+  marginBottom: "10px",
 };
 
-const titleStyle = {
+const titleStyle: CSSProperties = {
   fontSize: "28px",
   color: "#1F2A7A",
   marginBottom: "8px",
-  fontWeight: "600",
+  fontWeight: 600,
   letterSpacing: "-0.4px",
-  lineHeight: "1.3"
+  lineHeight: "1.3",
 };
 
-const subtitleStyle = {
+const subtitleStyle: CSSProperties = {
   color: "#3F4570",
   marginBottom: "18px",
   fontSize: "15px",
-  fontWeight: "500"
+  fontWeight: 500,
 };
 
-/* Features */
-
-const featureGrid = {
+const featureGrid: CSSProperties = {
   display: "flex",
   flexDirection: "column",
   gap: "10px",
   marginBottom: "20px",
-  textAlign: "left"
+  textAlign: "left",
 };
 
-const featureItem = {
+const featureItem: CSSProperties = {
   display: "flex",
   alignItems: "center",
   gap: "12px",
   background: "rgba(79, 58, 163, 0.06)",
   padding: "12px 14px",
   borderRadius: "10px",
-  border: "1px solid rgba(79,58,163,0.08)"
+  border: "1px solid rgba(79,58,163,0.08)",
 };
 
-const icon = {
+const icon: CSSProperties = {
   width: "28px",
   height: "28px",
   display: "flex",
   alignItems: "center",
   justifyContent: "center",
   fontSize: "18px",
-  flexShrink: 0
+  flexShrink: 0,
 };
 
-const featureTextWrap = {
-  display: "flex",
-  flexDirection: "column"
-};
-
-const featureTitle = {
-  fontWeight: "600",
-  fontSize: "14px",
-  color: "#1F2A7A"
-};
-
-const featureText = {
-  fontSize: "13px",
-  color: "#6B6F8D",
-  marginTop: "2px"
-};
-
-/* Form */
-
-const formStyle = {
+const featureTextWrap: CSSProperties = {
   display: "flex",
   flexDirection: "column",
-  gap: "10px"
 };
 
-const inputStyle = {
+const featureTitle: CSSProperties = {
+  fontWeight: 600,
+  fontSize: "14px",
+  color: "#1F2A7A",
+};
+
+const featureText: CSSProperties = {
+  fontSize: "13px",
+  color: "#6B6F8D",
+  marginTop: "2px",
+};
+
+const formStyle: CSSProperties = {
+  display: "flex",
+  flexDirection: "column",
+  gap: "10px",
+};
+
+const inputStyle: CSSProperties = {
   padding: "14px",
   borderRadius: "10px",
   border: "1px solid #DADDF0",
@@ -275,10 +266,10 @@ const inputStyle = {
   outline: "none",
   background: "#FAFBFF",
   transition: "all 0.2s ease",
-  color: "#1F2A7A" // 👈 ADD THIS
+  color: "#1F2A7A",
 };
 
-const buttonStyle = {
+const buttonStyle: CSSProperties = {
   marginTop: "10px",
   padding: "14px",
   borderRadius: "12px",
@@ -286,12 +277,12 @@ const buttonStyle = {
   background: "linear-gradient(135deg, #4F3AA3, #C0568A)",
   color: "white",
   fontSize: "16px",
-  fontWeight: "600",
-  cursor: "pointer"
+  fontWeight: 600,
+  cursor: "pointer",
 };
 
-const disclaimerStyle = {
+const disclaimerStyle: CSSProperties = {
   fontSize: "12px",
   color: "#8A8FA8",
-  marginTop: "6px"
+  marginTop: "6px",
 };
