@@ -1,65 +1,297 @@
-import Image from "next/image";
+"use client";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <main style={pageStyle}>
+
+      {/* Background blobs */}
+      <div style={blob1}></div>
+      <div style={blob2}></div>
+
+      {/* Card wrapper (NEW for spacing) */}
+      <div style={wrapper}>
+
+        {/* Card */}
+        <div style={cardStyle}>
+
+          {/* 🔥 Early access label */}
+          <div style={badge}>
+            Early access — London launch
+          </div>
+
+          <p style={brandStyle}>@JoinMola</p>
+
+          <h1 style={titleStyle}>
+            Dental care, without the hassle.
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+
+          <p style={subtitleStyle}>
+            Join the waitlist to get early access when we launch.
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+
+          {/* Features */}
+          <div style={featureGrid}>
+
+            <div style={featureItem}>
+              <span style={icon}>📍</span>
+              <div style={featureTextWrap}>
+                <span style={featureTitle}>Any dentist</span>
+                <span style={featureText}>No extra cost, no restrictions</span>
+              </div>
+            </div>
+
+            <div style={featureItem}>
+              <span style={icon}>⚡</span>
+              <div style={featureTextWrap}>
+                <span style={featureTitle}>Book in seconds</span>
+                <span style={featureText}>No calls, no waiting</span>
+              </div>
+            </div>
+
+            <div style={featureItem}>
+              <span style={icon}>💳</span>
+              <div style={featureTextWrap}>
+                <span style={featureTitle}>Flexible payment</span>
+                <span style={featureText}>Pay now or spread the cost</span>
+              </div>
+            </div>
+
+          </div>
+
+          {/* Form */}
+          <form
+            action="https://formspree.io/f/xojybqnv"
+            method="POST"
+            style={formStyle}
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+            <input
+              type="text"
+              name="name"
+              placeholder="First name"
+              required
+              style={inputStyle}
+              onFocus={focus}
+              onBlur={blur}
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+            <input
+              type="email"
+              name="email"
+              placeholder="Email address"
+              required
+              style={inputStyle}
+              onFocus={focus}
+              onBlur={blur}
+            />
+
+            <input
+              type="text"
+              name="postcode"
+              placeholder="Postcode (for launch area)"
+              required
+              style={inputStyle}
+              onFocus={focus}
+              onBlur={blur}
+            />
+
+            <input
+              type="hidden"
+              name="_redirect"
+              value="https://joinmola.com/thanks"
+            />
+
+            <button style={buttonStyle}>
+              Get early access
+            </button>
+
+            <p style={disclaimerStyle}>
+              No spam. Only early access updates.
+            </p>
+          </form>
+
         </div>
-      </main>
-    </div>
+      </div>
+    </main>
   );
 }
+
+/* ===== Interactions ===== */
+
+const focus = (e) => {
+  e.target.style.border = "1px solid #4F3AA3";
+  e.target.style.boxShadow = "0 0 0 3px rgba(79,58,163,0.15)";
+};
+
+const blur = (e) => {
+  e.target.style.border = "1px solid #DADDF0";
+  e.target.style.boxShadow = "none";
+};
+
+/* ===== Styles ===== */
+
+const pageStyle = {
+  minHeight: "100vh",
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+  position: "relative",
+  overflow: "hidden",
+  background: "linear-gradient(160deg, #EEF0FF 0%, #E6E8FB 50%, #F7F8FF 100%)",
+  padding: "20px" // 👈 adds space to screen edges
+};
+
+const wrapper = {
+  width: "100%",
+  maxWidth: "480px"
+};
+
+const blob1 = {
+  position: "absolute",
+  width: "500px",
+  height: "500px",
+  background: "radial-gradient(circle, #4F3AA3 0%, transparent 65%)",
+  borderRadius: "50%",
+  top: "-150px",
+  left: "-150px",
+  opacity: 0.35
+};
+
+const blob2 = {
+  position: "absolute",
+  width: "450px",
+  height: "450px",
+  background: "radial-gradient(circle, #C0568A 0%, transparent 65%)",
+  borderRadius: "50%",
+  bottom: "-150px",
+  right: "-150px",
+  opacity: 0.3
+};
+
+const cardStyle = {
+  position: "relative",
+  background: "rgba(255,255,255,0.95)",
+  backdropFilter: "blur(8px)",
+  padding: "32px",
+  borderRadius: "20px",
+  boxShadow: "0 25px 80px rgba(31, 42, 122, 0.15)",
+  width: "100%",
+  textAlign: "center",
+  zIndex: 2
+};
+
+const badge = {
+  display: "inline-block",
+  fontSize: "12px",
+  fontWeight: "600",
+  color: "#4F3AA3",
+  background: "rgba(79,58,163,0.1)",
+  padding: "6px 10px",
+  borderRadius: "999px",
+  marginBottom: "12px"
+};
+
+const brandStyle = {
+  fontWeight: "500",
+  color: "#1F2A7A",
+  marginBottom: "10px"
+};
+
+const titleStyle = {
+  fontSize: "28px",
+  color: "#1F2A7A",
+  marginBottom: "8px",
+  fontWeight: "600",
+  letterSpacing: "-0.4px",
+  lineHeight: "1.3"
+};
+
+const subtitleStyle = {
+  color: "#3F4570",
+  marginBottom: "18px",
+  fontSize: "15px",
+  fontWeight: "500"
+};
+
+/* Features */
+
+const featureGrid = {
+  display: "flex",
+  flexDirection: "column",
+  gap: "10px",
+  marginBottom: "20px",
+  textAlign: "left"
+};
+
+const featureItem = {
+  display: "flex",
+  alignItems: "center",
+  gap: "12px",
+  background: "rgba(79, 58, 163, 0.06)",
+  padding: "12px 14px",
+  borderRadius: "10px",
+  border: "1px solid rgba(79,58,163,0.08)"
+};
+
+const icon = {
+  width: "28px",
+  height: "28px",
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+  fontSize: "18px",
+  flexShrink: 0
+};
+
+const featureTextWrap = {
+  display: "flex",
+  flexDirection: "column"
+};
+
+const featureTitle = {
+  fontWeight: "600",
+  fontSize: "14px",
+  color: "#1F2A7A"
+};
+
+const featureText = {
+  fontSize: "13px",
+  color: "#6B6F8D",
+  marginTop: "2px"
+};
+
+/* Form */
+
+const formStyle = {
+  display: "flex",
+  flexDirection: "column",
+  gap: "10px"
+};
+
+const inputStyle = {
+  padding: "14px",
+  borderRadius: "10px",
+  border: "1px solid #DADDF0",
+  fontSize: "14px",
+  outline: "none",
+  background: "#FAFBFF",
+  transition: "all 0.2s ease",
+  color: "#1F2A7A" // 👈 ADD THIS
+};
+
+const buttonStyle = {
+  marginTop: "10px",
+  padding: "14px",
+  borderRadius: "12px",
+  border: "none",
+  background: "linear-gradient(135deg, #4F3AA3, #C0568A)",
+  color: "white",
+  fontSize: "16px",
+  fontWeight: "600",
+  cursor: "pointer"
+};
+
+const disclaimerStyle = {
+  fontSize: "12px",
+  color: "#8A8FA8",
+  marginTop: "6px"
+};
